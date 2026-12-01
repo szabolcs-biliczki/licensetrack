@@ -1,4 +1,4 @@
-package com.example.hackathonstarter.controller;
+package com.licensetrack.controller;
 
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;

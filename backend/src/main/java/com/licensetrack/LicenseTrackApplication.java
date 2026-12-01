@@ -1,13 +1,13 @@
-package com.example.hackathonstarter;
+package com.licensetrack;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class HackathonStarterApplication {
+public class LicenseTrackApplication {
 
     public static void main(String[] args) {
-        SpringApplication.run(HackathonStarterApplication.class, args);
+        SpringApplication.run(LicenseTrackApplication.class, args);
     }
 
 }
