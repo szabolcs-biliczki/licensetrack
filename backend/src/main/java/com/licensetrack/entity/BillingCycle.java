@@ -1,4 +1,4 @@
-package com.licensetrack.backend.entity;
+package com.licensetrack.entity;
 
 public enum BillingCycle {
     MONTHLY,

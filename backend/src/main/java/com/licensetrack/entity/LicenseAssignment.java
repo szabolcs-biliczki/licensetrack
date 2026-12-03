@@ -1,7 +1,6 @@
-package com.licensetrack.backend.entity;
+package com.licensetrack.entity;
 
 import jakarta.persistence.*;
-import java.time.Instant;
 import java.time.LocalDate;
 
 @Entity

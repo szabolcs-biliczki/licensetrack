@@ -20,11 +20,11 @@ CREATE TABLE software_licenses (
 
 CREATE TABLE license_assignments (
     id BIGSERIAL PRIMARY KEY,
-    license_id BIGINT REFERENCES software_licenses(id),
+    license_id BIGINT NOT NULL REFERENCES software_licenses(id),
     employee_name VARCHAR(100) NOT NULL,
     employee_email VARCHAR(100) NOT NULL,
     assigned_on DATE NOT NULL,
-    revoked_on DATE NOT NULL
+    revoked_on DATE
 );
 
 
