@@ -4,9 +4,9 @@ import com.licensetrack.entity.BillingCycle;
 import jakarta.validation.constraints.*;
 
 import java.math.BigDecimal;
-import java.time.LocalDate;
+import java.time.Instant;
 
-public record CreateSoftwareLicenseRequest(
+public record SoftwareLicenseRequest(
 
         @NotNull
         Long departmentId,
@@ -18,7 +18,7 @@ public record CreateSoftwareLicenseRequest(
         String productName,
 
         @NotNull
-        LocalDate renewalDate,
+        Instant renewalDate,
 
         @NotNull @PositiveOrZero
         Integer daysNotice,

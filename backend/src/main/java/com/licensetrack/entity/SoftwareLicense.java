@@ -3,7 +3,6 @@ package com.licensetrack.entity;
 import jakarta.persistence.*;
 import java.math.BigDecimal;
 import java.time.Instant;
-import java.time.LocalDate;
 
 @Entity
 @Table(name = "software_licenses")
@@ -34,7 +33,7 @@ public class SoftwareLicense {
     private BillingCycle billingCycle;
 
     @Column(name = "renewal_date", nullable = false)
-    private LocalDate renewalDate;
+    private Instant renewalDate;
 
     @Column(name = "days_notice", nullable = false)
     private Integer daysNotice = 30;
@@ -51,7 +50,7 @@ public class SoftwareLicense {
             Integer numberOfSeats,
             BigDecimal costPerSeat,
             BillingCycle billingCycle,
-            LocalDate renewalDate,
+            Instant renewalDate,
             Integer daysNotice
     ) {
         this.department = department;
@@ -116,11 +115,11 @@ public class SoftwareLicense {
         this.billingCycle = billingCycle;
     }
 
-    public LocalDate getRenewalDate() {
+    public Instant getRenewalDate() {
         return renewalDate;
     }
 
-    public void setRenewalDate(LocalDate renewalDate) {
+    public void setRenewalDate(Instant renewalDate) {
         this.renewalDate = renewalDate;
     }
 

@@ -17,6 +17,11 @@ public interface SoftwareLicenseRepository extends JpaRepository<SoftwareLicense
 
     boolean existsByDepartmentId(Long departmentId);
 
+    boolean existsByProductNameIgnoreCaseAndDepartmentId(String name, Long departmentId);
+
+    boolean existsByProductNameIgnoreCaseAndDepartmentIdAndIdNot(String name, Long departmentId, Long id);
+    // "AndIdNot" <==> "and with a different id"
+
     @Query("SELECT l FROM SoftwareLicense l JOIN FETCH l.department ORDER BY l.renewalDate ASC")
     List<SoftwareLicense> findAllWithDepartment();
 
@@ -27,7 +32,7 @@ public interface SoftwareLicenseRepository extends JpaRepository<SoftwareLicense
     List<SoftwareLicense> findByDepartmentIdWithDepartment(@Param("departmentId") Long departmentId);
 
     @Query("SELECT l FROM SoftwareLicense l JOIN FETCH l.department WHERE LOWER(l.vendorName) = LOWER(:vendorName) ORDER BY l.renewalDate ASC")
-    List<SoftwareLicense> findAllByVendorNameWithDepartment(@Param("vendorName") String vendorName);
+    List<SoftwareLicense> findAllByVendorNameIgnoreCaseWithDepartment(@Param("vendorName") String vendorName);
 
     // Useful for a "renewing soon" alert endpoint
     @Query("SELECT l FROM SoftwareLicense l JOIN FETCH l.department WHERE l.renewalDate <= :cutoffDate ORDER BY l.renewalDate ASC")

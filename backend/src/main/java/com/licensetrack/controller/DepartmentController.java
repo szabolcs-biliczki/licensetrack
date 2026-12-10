@@ -23,8 +23,8 @@ public class DepartmentController {
     @GetMapping
     public List<DepartmentResponse> findAll() {
         List<DepartmentResponse> result = new ArrayList<>();
-        for (Department d : departmentService.getAll()) {
-            result.add(DepartmentResponse.from(d));
+        for (Department department : departmentService.getAll()) {
+            result.add(DepartmentResponse.from(department));
         }
         return result;
     }

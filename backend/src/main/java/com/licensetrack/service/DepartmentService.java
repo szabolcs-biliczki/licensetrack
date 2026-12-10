@@ -24,7 +24,7 @@ public class DepartmentService {
 
     public Department getById(Long id) {
         return departmentRepository.findById(id).orElseThrow(
-                () -> new ResourceNotFoundException("Department with ID: "+id+" not found")
+                () -> new ResourceNotFoundException("Department with ID: "+id+" not found.")
         );
     }
 
@@ -47,7 +47,6 @@ public class DepartmentService {
     @Transactional
     public Department update(Long id, DepartmentRequest request) {
         Department department = getById(id);
-
         if (departmentRepository.existsByNameAndIdNot(request.name(), id)) {
             throw new ConflictException("Department with name "+ request.name() +" already exists.");
         }
